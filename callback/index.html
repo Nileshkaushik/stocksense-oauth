@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>StockSense — Connecting...</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+  <script>
+    // Extract all query parameters from the URL
+    // Upstox sends: ?code=AUTH_CODE&state=STATE
+    const params = window.location.search;
+
+    // Build the deep link back into the StockSense app
+    // stocksense://upstox/callback?code=AUTH_CODE&state=STATE
+    const appDeepLink = "stocksense://upstox/callback" + params;
+
+    // Redirect into the app immediately
+    window.location.href = appDeepLink;
+
+    // Fallback — if app is not installed, show message after 2 seconds
+    setTimeout(() => {
+      document.getElementById("msg").style.display = "block";
+    }, 2000);
+  </script>
+
+  <div style="font-family:sans-serif;text-align:center;padding:40px;">
+    <h2>Connecting to StockSense...</h2>
+    <p>You will be redirected back to the app automatically.</p>
+    <div id="msg" style="display:none;color:red;">
+      <p>App not found. Please make sure StockSense is installed.</p>
+    </div>
+  </div>
+</body>
+</html>
